@@ -729,6 +729,7 @@ where
         err!("Invalid path", ErrorKind::InvalidPath);
     }
     let item = item.unwrap().to_string();
+    eprintln!("p1 {} depth={}", item, depth);
 
     if path.as_ref().is_dir() {
         dir_size = path.as_ref().metadata()?.len();
@@ -739,6 +740,7 @@ where
             }
             for entry in read_dir(&path)? {
                 let _path = entry?.path();
+                eprintln!("p2 {}", _path.display());
 
                 match _get_dir_content(_path, depth) {
                     Ok(items) => {
