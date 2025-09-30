@@ -591,17 +591,19 @@ where
     if (to.exists() || !options.copy_inside) && !options.content_only {
         to.push(dir_name);
     }
-
+    eprintln!("aaa");
     let mut read_options = DirOptions::new();
     if options.depth > 0 {
         read_options.depth = options.depth;
     }
-
+	eprintln!("bbb");
     let dir_content = get_dir_content2(from, &read_options)?;
+    eprintln!("ccc");
     for directory in dir_content.directories {
         let tmp_to = Path::new(&directory).strip_prefix(from)?;
         let dir = to.join(&tmp_to);
         if !dir.exists() {
+            eprintln!("attempting to create {}", dir.display());
             if options.copy_inside {
                 create_all(dir, false)?;
             } else {
@@ -614,6 +616,8 @@ where
         let to = to.to_path_buf();
         let tp = Path::new(&file).strip_prefix(from)?;
         let path = to.join(&tp);
+        
+        eprintln!("attempting to copy {} to {}", file, path.display());
 
         let file_options = super::file::CopyOptions {
             overwrite: options.overwrite,
